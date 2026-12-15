@@ -1,16 +1,19 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    [Header("Oxygen Settings")]
     [SerializeField] private float _oxygenDepletionRate = 1.0f;
     [SerializeField] private float _maxOxygenAmount = 100.0f;
     [SerializeField] private float _currentOxygenAmount = 100.0f;
 
+
     private Dictionary<string, object> _items = new Dictionary<string, object>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Awake()
     {
         
     }
@@ -44,6 +47,7 @@ public class Player : MonoBehaviour
     public void AcquireItem(string itemName, object theItem)
     {
         _items[itemName] = theItem;
+        Debug.Log("Item" + itemName + "acquired");
     }
 
 }
