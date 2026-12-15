@@ -8,7 +8,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] CharacterController _controller;
     [SerializeField] InputActionReference _moveInput;
     [SerializeField] InputActionReference _jumpInput;
-    //[SerializeField] Transform _raycastPos; // maybe unnecessary
+    [SerializeField] Transform _groundCheckPos;
 
     [Header("Walking Settings")]
     public float MovementSpeed;
@@ -48,7 +48,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Jumping()
     {
-        bool isHit = Physics.SphereCast(transform.position, _radiusForCast, Vector3.down, out RaycastHit hit, _distanceForCast, _groundMask);
+        bool isHit = Physics.SphereCast(_groundCheckPos.position, _radiusForCast, Vector3.down, out RaycastHit hit, _distanceForCast, _groundMask);
 
         if (isHit)
             _isGrounded = true;
@@ -76,5 +76,13 @@ public class PlayerMovement : MonoBehaviour
             _gravity += _jumpHeight;
             _controller.Move(Vector3.up * _controller.height / _smooth);
         }
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(_groundCheckPos.position, _radiusForCast);
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(_groundCheckPos.position + Vector3.down * _distanceForCast, _radiusForCast);
     }
 }
