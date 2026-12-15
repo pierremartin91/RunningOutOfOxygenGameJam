@@ -1,3 +1,4 @@
+using Mono.Cecil.Cil;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -8,6 +9,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] CharacterController _controller;
     [SerializeField] InputActionReference _moveInput;
     [SerializeField] InputActionReference _jumpInput;
+    [SerializeField] InputActionReference _crouchInput;
     [SerializeField] Transform _groundCheckPos;
 
     [Header("Walking Settings")]
@@ -16,9 +18,17 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Jump & Gravity Settings")]
     [SerializeField] float _gravity;
-    [SerializeField] float _negativeGravity;
+    [SerializeField] float _downwardForce;
     [SerializeField] float _jumpHeight;
     [SerializeField] float _smooth;
+
+    [Header("Crouch Settings")]
+    [SerializeField] float _slowedSpeed;
+    bool _isCrouched;
+    float _originalHeight;
+    Vector3 _originalCenter;
+    float _originalSpeed;
+    float _originalScale;
 
     [Header("Raycast Settings")]
     [SerializeField] LayerMask _groundMask;
@@ -28,17 +38,25 @@ public class PlayerMovement : MonoBehaviour
 
     private void Awake()
     {
+        _originalSpeed = MovementSpeed;
+        _originalHeight = _controller.height;
+        _originalScale = transform.localScale.y;
+        _originalCenter = _controller.center;
+
         _moveInput.action.performed += GetMovementInput;
         _moveInput.action.canceled += GetMovementInput;
 
         _jumpInput.action.performed += GetJumpInput;
         _jumpInput.action.canceled -= GetJumpInput;
+
+        _crouchInput.action.performed += GetCrouchInput;
     }
 
     private void Update()
     {
         Walking();
         Jumping();
+        Crouching();
     }
 
     private void Walking()
@@ -56,11 +74,30 @@ public class PlayerMovement : MonoBehaviour
             _isGrounded = false;
 
         if (!_isGrounded)
-            _gravity -= _negativeGravity * Time.deltaTime;
+            _gravity -= _downwardForce * Time.deltaTime;
         else
             _gravity = -5f;
 
         _controller.Move(Vector3.up * _gravity * Time.deltaTime);
+    }
+
+    private void Crouching()
+    {
+        if (_isCrouched)
+        {
+            MovementSpeed = 5.0f;
+            _controller.height = 1.0f;
+            _controller.center = _originalCenter / 2.0f;
+            transform.localScale = new Vector3(transform.localScale.x, 0.8f, transform.localScale.z);
+        }
+
+        else
+        {
+            MovementSpeed = _originalSpeed;
+            _controller.height = _originalHeight;
+            _controller.center = _originalCenter;
+            transform.localScale = new Vector3(transform.localScale.x, _originalScale, transform.localScale.z);
+        }
     }
 
     private void GetMovementInput(InputAction.CallbackContext context)
@@ -76,6 +113,11 @@ public class PlayerMovement : MonoBehaviour
             _gravity += _jumpHeight;
             _controller.Move(Vector3.up * _controller.height / _smooth);
         }
+    }
+
+    private void GetCrouchInput(InputAction.CallbackContext context)
+    {
+        _isCrouched = !_isCrouched;
     }
 
     private void OnDrawGizmos()
