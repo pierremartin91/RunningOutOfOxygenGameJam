@@ -1,5 +1,3 @@
-using Mono.Cecil.Cil;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -87,7 +85,7 @@ public class PlayerMovement : MonoBehaviour
         {
             MovementSpeed = 5.0f;
             _controller.height = 1.0f;
-            _controller.center = _originalCenter / 2.0f;
+            _controller.center = new Vector3(_controller.center.x, -0.5f, _controller.center.z);
             transform.localScale = new Vector3(transform.localScale.x, 0.8f, transform.localScale.z);
         }
 
