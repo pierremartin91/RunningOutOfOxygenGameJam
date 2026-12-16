@@ -7,11 +7,11 @@ public class CameraBehaviour : MonoBehaviour
     [SerializeField] Transform _playerTransform;
 
     [Header("Camera Settings")]
-    [SerializeField] float _camHeight;
-    [SerializeField] float _camDistanceFromPlayer;
+    [SerializeField] float _height;
+    [SerializeField] float _distanceFromPlayer;
 
     private void Update()
     {
-        transform.position = new Vector3(_playerTransform.position.x, _playerTransform.position.y + _camHeight, _playerTransform.position.z - _camDistanceFromPlayer);
+        transform.position = new Vector3(_playerTransform.position.x, _playerTransform.position.y + _height, _playerTransform.position.z - _distanceFromPlayer);
     }
 }
