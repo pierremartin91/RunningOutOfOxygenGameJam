@@ -18,6 +18,33 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private float _oxygenLevel;
     [SerializeField] private float _depletionSpeed;
 
+    [SerializeField] private VisionCone _visionCone;
+
+    private void OnEnable()
+    {
+        Register();
+    }
+
+    private IEnumerator RetryRegistration()
+    {
+        yield return null;
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.AddCrewmate(this);
+    }
+
+    private void Register()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.AddCrewmate(this);
+        }
+        else
+        {
+            StartCoroutine(RetryRegistration());
+        }
+    }
+
     private void Awake()
     {
         Agent = GetComponent<NavMeshAgent>();
@@ -28,7 +55,12 @@ public class EnemyController : MonoBehaviour
         GoToNextPatrolPoint();
     }
 
-    void Update()
+    public bool CanSeePlayer()
+    {
+        return _visionCone.PlayerInVision();
+    }
+
+    public void UpdateEnemyController()
     {
         Patrol();
         //Agent.SetDestination(Target.position);

@@ -15,12 +15,12 @@ public class PlayingState : State
     [Header("Interaction Settings")]
     [SerializeField] private float _interactionRange = 5.0f;
 
-    private List<GameController> _crewMembers = new List<GameController>();
+    private List<EnemyController> _crewMembers = new List<EnemyController>();
 
     private void Awake()
     {
     }
-    public void AddCrewmate(GameController crewmate)
+    public void AddCrewmate(EnemyController crewmate)
     {
         _crewMembers.Add(crewmate);
     }
@@ -80,9 +80,11 @@ public class PlayingState : State
         _player.UpdatePlayer();
 
         // To bed used once crewmembers automatically populate the playingstate
-        foreach (GameController crewMember in _crewMembers)
+        foreach (EnemyController crewMember in _crewMembers)
         {
-            crewMember.UpdateCrewmember();
+            crewMember.UpdateEnemyController();
+            if (crewMember.CanSeePlayer())
+                Debug.Log("Player in view");
         }
 
         // Interaction
