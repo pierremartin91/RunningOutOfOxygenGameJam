@@ -2,68 +2,120 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class GameController : MonoBehaviour
+public class EnemyController : MonoBehaviour
 {
-  public Transform Target;
-  public NavMeshAgent Agent;
+    public Transform Target;
+    public NavMeshAgent Agent;
 
-  [SerializeField] private Transform[] patrolPoints;
+    [SerializeField] private Transform[] _patrolPoints;
 
-  [SerializeField] private float patrolWaitTime = 2.0f;
-  [SerializeField] private float stopAtDistance = 0.5f;
+    [SerializeField] private float _patrolWaitTime = 2.0f;
+    [SerializeField] private float _stopAtDistance = 0.5f;
 
-  private int currentPatrolIndex;
-  private bool isWaiting;
+    private int _currentPatrolIndex;
+    private bool _isWaiting;
 
-  private void Awake()
-  {
-    Agent = GetComponent<NavMeshAgent>();
+    [SerializeField] private float _oxygenLevel;
+    [SerializeField] private float _depletionSpeed;
 
-  }
-  private void Start()
-  {
-    GoToNextPatrolPoint();
-  }
+    [SerializeField] private VisionCone _visionCone;
 
-  void Update()
-  {
-    Patrol();
-    //Agent.SetDestination(Target.position);
-  }
-
-  private void Patrol()
-  {
-    if (isWaiting) return;
-    if (!Agent.pathPending && Agent.remainingDistance <= stopAtDistance)
+    private void OnEnable()
     {
-      StartCoroutine(routine: WaitAtPatrolPoint());
+        Register();
     }
 
-  }
-   
+    private IEnumerator RetryRegistration()
+    {
+        yield return null;
 
-  private IEnumerator WaitAtPatrolPoint()
-  {
-    isWaiting = true;
-    Agent.isStopped = true;
+        if (GameManager.Instance != null)
+            GameManager.Instance.AddCrewmate(this);
+    }
 
-    yield return new WaitForSeconds(patrolWaitTime);
+    private void Register()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.AddCrewmate(this);
+        }
+        else
+        {
+            StartCoroutine(RetryRegistration());
+        }
+    }
 
-    Agent.isStopped = false;
-    GoToNextPatrolPoint();
-    isWaiting = false;
+    private void Awake()
+    {
+        Agent = GetComponent<NavMeshAgent>();
 
-  }
-  
+    }
+    private void Start()
+    {
+        GoToNextPatrolPoint();
+    }
 
-  private void GoToNextPatrolPoint()
-  {
-    if (patrolPoints.Length == 0) return;
+    public bool CanSeePlayer()
+    {
+        return _visionCone.PlayerInVision();
+    }
 
-    Agent.SetDestination(patrolPoints[currentPatrolIndex].position);
-    currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;
+    public void UpdateEnemyController()
+    {
+        Patrol();
+        //Agent.SetDestination(Target.position);
+    }
 
-  }
+    private void Patrol()
+    {
+        if (_isWaiting) return;
+        if (!Agent.pathPending && Agent.remainingDistance <= _stopAtDistance)
+        {
+            StartCoroutine(routine: WaitAtPatrolPoint());
+        }
+
+    }
+
+    private IEnumerator WaitAtPatrolPoint()
+    {
+        _isWaiting = true;
+        Agent.isStopped = true;
+
+        yield return new WaitForSeconds(_patrolWaitTime);
+
+        Agent.isStopped = false;
+        GoToNextPatrolPoint();
+        _isWaiting = false;
+
+    }
+
+    private void GoToNextPatrolPoint()
+    {
+        if (_patrolPoints.Length == 0) return;
+
+        Agent.SetDestination(_patrolPoints[_currentPatrolIndex].position);
+        _currentPatrolIndex = (_currentPatrolIndex + 1) % _patrolPoints.Length;
+
+    }
+
+    public float SiphonOxygen()
+    {
+        float oxygenSiphoned = _depletionSpeed * Time.deltaTime;
+
+       _oxygenLevel = _oxygenLevel - oxygenSiphoned;
+        return oxygenSiphoned;
+
+        if (_oxygenLevel < 0)
+        {
+            Suffocation();
+        } 
+    }
+
+    public void Suffocation()
+    {
+        //guy should fall over maybe??? 
+        //some kinda consequence (discuss)
+    }
 }
 //ideally have enemy patrol between two variable points on the navmesh, w8ing there for a while
 //having a siphon oxygen method

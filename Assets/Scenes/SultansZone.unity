@@ -138,6 +138,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   Target: {fileID: 1475777301}
   Agent: {fileID: 139107513}
+  patrolPoints: []
+  patrolWaitTime: 2
+  stopAtDistance: 0.5
 --- !u!195 &139107513
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -179,6 +182,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   Target: {fileID: 1475777301}
   Agent: {fileID: 146445300}
+  patrolPoints:
+  - {fileID: 735723879}
+  - {fileID: 1741993718}
+  patrolWaitTime: 2
+  stopAtDistance: 0.5
 --- !u!195 &146445300
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -411,6 +419,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   Target: {fileID: 1475777301}
   Agent: {fileID: 1924637196}
+  patrolPoints: []
+  patrolWaitTime: 2
+  stopAtDistance: 0.5
 --- !u!195 &311468458
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -433,6 +444,37 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!1 &735723878
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 735723879}
+  m_Layer: 0
+  m_Name: PP1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &735723879
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 735723878}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 23.217588, y: 5.47, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 931772451}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &812481475
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -505,6 +547,39 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 139107512}
   m_SourcePrefab: {fileID: 100100000, guid: 60d32e288e240fd4389fdc6fc808586a, type: 3}
+--- !u!1 &931772450
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 931772451}
+  m_Layer: 0
+  m_Name: Patrol Route
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &931772451
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 931772450}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.74241, y: 0, z: 14.31648}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 735723879}
+  - {fileID: 1741993718}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1054249682
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -654,6 +729,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   Target: {fileID: 1475777301}
   Agent: {fileID: 1213786699}
+  patrolPoints:
+  - {fileID: 0}
+  patrolWaitTime: 2
+  stopAtDistance: 0.5
 --- !u!195 &1213786699
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -987,6 +1066,37 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 311468457}
   m_SourcePrefab: {fileID: 100100000, guid: 60d32e288e240fd4389fdc6fc808586a, type: 3}
+--- !u!1 &1741993717
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1741993718}
+  m_Layer: 0
+  m_Name: PP2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1741993718
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1741993717}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -8.68241, y: 5.47, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 931772451}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1762261988
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1078,6 +1188,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   Target: {fileID: 1475777301}
   Agent: {fileID: 0}
+  patrolPoints: []
+  patrolWaitTime: 2
+  stopAtDistance: 0.5
 --- !u!195 &1924637196
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1186,3 +1299,4 @@ SceneRoots:
   - {fileID: 1948627729}
   - {fileID: 289074444}
   - {fileID: 1080679312}
+  - {fileID: 931772451}
