@@ -12,6 +12,12 @@ public class GameManager : StateMachine
         Instance = this;
     }
 
+    public void AddCrewmate(GameController crewmate)
+    {
+        PlayingState playingState = (PlayingState)GetState<PlayingState>();
+        playingState.AddCrewmate(crewmate);
+    }
+
     void Start()
     {
         SwitchState<PlayingState>();

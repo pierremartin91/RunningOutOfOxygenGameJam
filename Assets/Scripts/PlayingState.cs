@@ -15,8 +15,14 @@ public class PlayingState : State
     [Header("Interaction Settings")]
     [SerializeField] private float _interactionRange = 5.0f;
 
+    private List<GameController> _crewMembers = new List<GameController>();
+
     private void Awake()
     {
+    }
+    public void AddCrewmate(GameController crewmate)
+    {
+        _crewMembers.Add(crewmate);
     }
 
     private void OnEnable()
@@ -70,6 +76,14 @@ public class PlayingState : State
     public override void UpdateState()
     {
         base.UpdateState();
+
+        _player.UpdatePlayer();
+
+        // To bed used once crewmembers automatically populate the playingstate
+        foreach (GameController crewMember in _crewMembers)
+        {
+            crewMember.UpdateCrewmember();
+        }
 
         // Interaction
         if (_interactAction.action.WasPressedThisFrame())
