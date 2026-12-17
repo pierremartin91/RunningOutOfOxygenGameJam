@@ -5,10 +5,11 @@ using UnityEngine;
 public class Item : MonoBehaviour, IInteractable
 {
     [SerializeField] GameObject _itemDisplayText;
+    [SerializeField] string _itemName = "test";
 
     public void OnInteract(Player player)
     {
-        player.AcquireItem("testItem", null);
+        player.AcquireItem(_itemName, null);
 
         Debug.Log("Item interacted with.");
 

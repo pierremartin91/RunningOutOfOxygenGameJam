@@ -1,5 +1,5 @@
 using System.Collections;
-
+using UnityEditor.Animations;
 using UnityEditor.Experimental.GraphView;
 
 using UnityEngine;
@@ -42,6 +42,7 @@ public class EnemyController : MonoBehaviour, IInteractable
 
     public void UpdateEnemyController()
     {
+
         switch (_currentState)
         {
             case EnemyState.Patrol:
@@ -95,6 +96,8 @@ public class EnemyController : MonoBehaviour, IInteractable
     {
         GoToNextPatrolPoint();
         _noticeSign.gameObject.SetActive(false);
+
+ 
     }
 
     public bool CanSeePlayer()
