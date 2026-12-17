@@ -17,6 +17,8 @@ public class PlayingState : State
 
     private List<EnemyController> _crewMembers = new List<EnemyController>();
 
+    private EnemyController _currentSiphonEnemy = null;
+
     private void Awake()
     {
     }
@@ -58,6 +60,9 @@ public class PlayingState : State
                     interactable.OnInteract(_player);
                 else
                     Debug.Log("Out of range");
+
+
+
             }
 
             Debug.Log("No interactable clicked");
@@ -84,7 +89,16 @@ public class PlayingState : State
         {
             crewMember.UpdateEnemyController();
             if (crewMember.CanSeePlayer())
+            {
                 Debug.Log("Player in view");
+
+                if (_player.IsSiphoning())
+                {
+                    _player.StopSiphoning();
+                    // TODO - IMPLEMENT SCORE REDUCTION AND LIFE LOST HERE
+                }
+            }
+
         }
 
         // Interaction
