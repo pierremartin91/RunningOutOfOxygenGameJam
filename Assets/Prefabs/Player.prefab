@@ -320,7 +320,9 @@ MonoBehaviour:
   _jumpInput: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _crouchInput: {fileID: 7040659881675835329, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _groundCheckPos: {fileID: 1938901696691349533}
-  MovementVelocity: {x: 0, y: 0, z: 0}
+  _minMovementSpeed: 0
+  _maxMovementSpeed: 0
+  _acceleration: 0
   _gravity: 0
   _downwardForce: 25
   _jumpHeight: 15
