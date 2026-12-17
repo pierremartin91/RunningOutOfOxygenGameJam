@@ -1,8 +1,9 @@
 using System.Collections;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class EnemyController : MonoBehaviour
+public class EnemyController : MonoBehaviour, IInteractable
 {
     public Transform Target;
     public NavMeshAgent Agent;
@@ -43,6 +44,13 @@ public class EnemyController : MonoBehaviour
         {
             StartCoroutine(RetryRegistration());
         }
+    }
+    public void OnInteract(Player player)
+    {
+        if (player.ToggleSiphoning(this))
+            Debug.Log("Siphoning begun");
+        else
+            Debug.Log("Siphoning ended");
     }
 
     private void Awake()
