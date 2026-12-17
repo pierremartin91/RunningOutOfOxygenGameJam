@@ -94,6 +94,7 @@ public class PlayingState : State
                                 // TODO crewMember.NoticePlayer
                                 Debug.Log("Grabbed item while observed");
                                 _playerScore -= _noticedScorePenalty;
+                                crewMember.NoticePlayerState(_player);
                             }
                         }
                         interactable.OnInteract(_player);
@@ -128,7 +129,7 @@ public class PlayingState : State
             crewMember.UpdateEnemyController();
             if (crewMember.CanSeePlayer())
             {
-                Debug.Log("Player in view");
+                //Debug.Log("Player in view");
 
                 if (_player.IsSiphoning())
                 {
