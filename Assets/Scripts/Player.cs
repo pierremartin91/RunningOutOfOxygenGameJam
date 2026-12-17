@@ -40,6 +40,7 @@ public class Player : MonoBehaviour
         Debug.Log("Siphoning started player");
         _currentSiphonedCrewmate = crewmate;
         _siphoningCurrently = true;
+        AudioManager.Instance.PlayerLoopStart(AudioManager.Instance.SiphonOxygenSFX);
     }
 
     public void StopSiphoning()
@@ -47,6 +48,7 @@ public class Player : MonoBehaviour
         Debug.Log("Siphoning stopped player");
         _currentSiphonedCrewmate = null;
         _siphoningCurrently = false;
+        AudioManager.Instance.PlayerLoopStop();
     }
 
     // returns true if siphoning has started, and false if stopped

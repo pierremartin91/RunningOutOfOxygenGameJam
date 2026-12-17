@@ -15,9 +15,19 @@ public class PlayingState : State
     [Header("Interaction Settings")]
     [SerializeField] private float _interactionRange = 5.0f;
 
+    [Header("Score Settings")]
+    [SerializeField] private int _noticedScorePenalty = 10;
+    [SerializeField] private int _crewmateDiedScorePenalty = 50;
+    [SerializeField] private int _itemSecuredScoreIncrease = 25;
+
     private List<EnemyController> _crewMembers = new List<EnemyController>();
 
+    // might not be necessary
     private EnemyController _currentSiphonEnemy = null;
+
+    private int _playerScore = 0;
+
+
 
     private void Awake()
     {
@@ -56,16 +66,46 @@ public class PlayingState : State
             {
                 Debug.Log("Interactable clicked");
 
+                // If in range of interaction
                 if (_interactionRange > Vector3.Distance(_player.transform.position, hit.transform.position))
-                    interactable.OnInteract(_player);
+                {
+                    // check if collider is enemy or not
+                    if (hit.collider.gameObject.CompareTag("Enemy"))
+                    {
+                        Debug.Log("CompareTag Enemy success");
+                        foreach (EnemyController crewMember in _crewMembers)
+                        {
+                            if (crewMember.CanSeePlayer())
+                            {
+                                // TODO voiceline for trying to siphon from the front
+                                Debug.Log("Trying to siphon while in vision");
+                                return;
+                            }
+                        }
+                        interactable.OnInteract(_player);
+                    }
+                    // check if collider is item
+                    if (hit.collider.gameObject.GetComponent<Item>() != null)
+                    {
+                        foreach (EnemyController crewMember in _crewMembers)
+                        {
+                            if (crewMember.CanSeePlayer())
+                            {
+                                // TODO crewMember.NoticePlayer
+                                Debug.Log("Grabbed item while observed");
+                                _playerScore -= _noticedScorePenalty;
+                                crewMember.NoticePlayerState(_player);
+                            }
+                        }
+                        interactable.OnInteract(_player);
+                        _playerScore += _itemSecuredScoreIncrease;
+                    } 
+                }
                 else
                     Debug.Log("Out of range");
-
-
-
             }
-
-            Debug.Log("No interactable clicked");
+            else
+                Debug.Log("No interactable clicked");
         }
     }
 
@@ -76,7 +116,6 @@ public class PlayingState : State
     public override void ExitState()
     {
     }
-
 
     public override void UpdateState()
     {
@@ -90,15 +129,15 @@ public class PlayingState : State
             crewMember.UpdateEnemyController();
             if (crewMember.CanSeePlayer())
             {
-                Debug.Log("Player in view");
+                //Debug.Log("Player in view");
 
                 if (_player.IsSiphoning())
                 {
                     _player.StopSiphoning();
+                    _playerScore -= _noticedScorePenalty;
                     // TODO - IMPLEMENT SCORE REDUCTION AND LIFE LOST HERE
                 }
             }
-
         }
 
         // Interaction

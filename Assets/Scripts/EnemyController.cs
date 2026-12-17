@@ -1,5 +1,7 @@
 using System.Collections;
+
 using UnityEditor.Experimental.GraphView;
+
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -12,14 +14,45 @@ public class EnemyController : MonoBehaviour, IInteractable
 
     [SerializeField] private float _patrolWaitTime = 2.0f;
     [SerializeField] private float _stopAtDistance = 0.5f;
+    [SerializeField] GameObject _noticeSign;
 
     private int _currentPatrolIndex;
     private bool _isWaiting;
+    private bool _suspiscious;
 
     [SerializeField] private float _oxygenLevel;
     [SerializeField] private float _depletionSpeed;
+    [SerializeField] private float _noticeTime;
+    [SerializeField] private float _timeToNotice;
+    private float _timeWaited;
+    [SerializeField] private float _timeToWaitAtPatrolPoint;
 
     [SerializeField] private VisionCone _visionCone;
+
+    private Player _player = null;
+
+
+    enum EnemyState
+    {
+        Patrol,
+        NoticePlayer,
+    }
+
+    EnemyState _currentState = EnemyState.Patrol;
+
+    public void UpdateEnemyController()
+    {
+        switch (_currentState)
+        {
+            case EnemyState.Patrol:
+                Patrol();
+                break;
+
+            case EnemyState.NoticePlayer:
+                Notice();
+                break;
+        }
+    }
 
     private void OnEnable()
     {
@@ -61,6 +94,7 @@ public class EnemyController : MonoBehaviour, IInteractable
     private void Start()
     {
         GoToNextPatrolPoint();
+        _noticeSign.gameObject.SetActive(false);
     }
 
     public bool CanSeePlayer()
@@ -68,33 +102,50 @@ public class EnemyController : MonoBehaviour, IInteractable
         return _visionCone.PlayerInVision();
     }
 
-    public void UpdateEnemyController()
-    {
-        Patrol();
-        //Agent.SetDestination(Target.position);
-    }
-
     private void Patrol()
     {
-        if (_isWaiting) return;
+        //if (_isWaiting) return;
         if (!Agent.pathPending && Agent.remainingDistance <= _stopAtDistance)
         {
-            StartCoroutine(routine: WaitAtPatrolPoint());
+            //StartCoroutine(routine: WaitAtPatrolPoint());
+
+            _isWaiting = true;
+            Agent.isStopped = true;
+
+        }
+
+        if(_isWaiting)
+        {
+            _timeWaited += Time.deltaTime;
+            if(_timeWaited >= _timeToWaitAtPatrolPoint)
+            {
+                _isWaiting = false;
+                _timeWaited = 0;
+                Agent.isStopped = false;
+                GoToNextPatrolPoint();
+            }
         }
 
     }
 
-    private IEnumerator WaitAtPatrolPoint()
+    //private IEnumerator WaitAtPatrolPoint()
+    //{
+    //    _isWaiting = true;
+    //    Agent.isStopped = true;
+
+    //    yield return new WaitForSeconds(_patrolWaitTime);
+
+        
+    //    _isWaiting = false;
+
+    //}
+
+    public float SiphonOxygen()
     {
-        _isWaiting = true;
-        Agent.isStopped = true;
+        float oxygenSiphoned = _depletionSpeed * Time.deltaTime;
 
-        yield return new WaitForSeconds(_patrolWaitTime);
-
-        Agent.isStopped = false;
-        GoToNextPatrolPoint();
-        _isWaiting = false;
-
+       _oxygenLevel = _oxygenLevel - oxygenSiphoned;
+        return oxygenSiphoned;
     }
 
     private void GoToNextPatrolPoint()
@@ -106,24 +157,47 @@ public class EnemyController : MonoBehaviour, IInteractable
 
     }
 
-    public float SiphonOxygen()
+    public void NoticePlayerState(Player player)
     {
-        float oxygenSiphoned = _depletionSpeed * Time.deltaTime;
+        _player = player;
+        _currentState = EnemyState.NoticePlayer;
+    }
 
-       _oxygenLevel = _oxygenLevel - oxygenSiphoned;
-        return oxygenSiphoned;
+    private void Notice()
+    {
 
-        if (_oxygenLevel < 0)
+        //if(_suspiscious == true)
+        //{
+        //    Suspicious();
+        //}
+
+        _noticeTime += Time.deltaTime;
+        transform.LookAt(_player.transform);
+        //VOICE LINE GOES HERE
+
+        _noticeSign.gameObject.SetActive(true);
+
+
+
+        if (_noticeTime >= _timeToNotice)
         {
-            Suffocation();
+            //_suspiscious = true;
+            _currentState = EnemyState.Patrol;
+            _noticeTime = 0;
+            _noticeSign.gameObject.SetActive(false);
         } 
+        
+
     }
 
-    public void Suffocation()
-    {
-        //guy should fall over maybe??? 
-        //some kinda consequence (discuss)
-    }
+    //private void Suspicious()
+    //{
+        
+
+    //    //make the exclaimation point visible 
+    //    //sus for a couple seconds then set sus to false and back on patrol 
+    //    //if you are noticed while the crew member is sus -----
+    //}
 }
 //ideally have enemy patrol between two variable points on the navmesh, w8ing there for a while
 //having a siphon oxygen method

@@ -102,7 +102,37 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 60d32e288e240fd4389fdc6fc808586a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 363636871320285538}
+    - targetCorrespondingSourceObject: {fileID: -8391222552659086748, guid: 60d32e288e240fd4389fdc6fc808586a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8850246944696808622}
   m_SourcePrefab: {fileID: 100100000, guid: 60d32e288e240fd4389fdc6fc808586a, type: 3}
+--- !u!1 &2402684263908730154 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -8391222552659086748, guid: 60d32e288e240fd4389fdc6fc808586a, type: 3}
+  m_PrefabInstance: {fileID: 3086213792119478094}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &8850246944696808622
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2402684263908730154}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5495902117074765545, guid: 60d32e288e240fd4389fdc6fc808586a, type: 3}
 --- !u!1 &2744106996637395487 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 60d32e288e240fd4389fdc6fc808586a, type: 3}
@@ -147,8 +177,8 @@ MonoBehaviour:
   _patrolPoints: []
   _patrolWaitTime: 2
   _stopAtDistance: 0.5
-  _oxygenLevel: 0
-  _depletionSpeed: 0
+  _oxygenLevel: 100
+  _depletionSpeed: 5
   _visionCone: {fileID: 7494762348792540337}
 --- !u!4 &3269286133804839077 stripped
 Transform:
@@ -233,6 +263,9 @@ PrefabInstance:
     - {fileID: -8700617353114198275, guid: 0e71dffd18faba0488e05ef6a2032e82, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0e71dffd18faba0488e05ef6a2032e82, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7056900340824238803}
     - targetCorrespondingSourceObject: {fileID: -8391222552659086748, guid: 0e71dffd18faba0488e05ef6a2032e82, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7264209742771369565}
@@ -279,6 +312,23 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6500735468658510589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a08ede9f32ffd4e9a136f319bdd534, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VisionCone
+--- !u!1 &6735777739177149896 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 0e71dffd18faba0488e05ef6a2032e82, type: 3}
+  m_PrefabInstance: {fileID: 5889340500299643033}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7056900340824238803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6735777739177149896}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 51a08ede9f32ffd4e9a136f319bdd534, type: 3}
