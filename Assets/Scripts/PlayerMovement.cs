@@ -11,10 +11,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] Transform _groundCheckPos;
 
     [Header("Walking Settings")]
-    float _movementSpeed;
     [SerializeField] float _minMovementSpeed;
     [SerializeField] float _maxMovementSpeed;
     [SerializeField] float _acceleration;
+    float _movementSpeed;
     Vector3 _movementVelocity = Vector3.zero;
 
     [Header("Jump & Gravity Settings")]
@@ -61,6 +61,7 @@ public class PlayerMovement : MonoBehaviour
         Walking();
         Jumping();
         Crouching();
+        RotatePlayer();
     }
 
     private void Walking()
@@ -103,11 +104,21 @@ public class PlayerMovement : MonoBehaviour
 
         else
         {
-            _movementSpeed = _originalSpeed;
+            if (_crouchInput.action.WasPressedThisFrame() && !_isCrouched)
+                _movementSpeed = _originalSpeed;
+
             _controller.height = _originalHeight;
             _controller.center = _originalCenter;
             transform.localScale = new Vector3(transform.localScale.x, _originalScale, transform.localScale.z);
         }
+    }
+
+    private void RotatePlayer()
+    {
+        Vector3 targetDirection = _movementVelocity;
+        Quaternion targetRotation = Quaternion.LookRotation(targetDirection);
+
+        transform.rotation = targetRotation;
     }
 
     public bool IsPlayerCrouching()
