@@ -11,8 +11,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] Transform _groundCheckPos;
 
     [Header("Walking Settings")]
-    public float MovementSpeed;
-    public Vector3 MovementVelocity = Vector3.zero;
+    float _movementSpeed;
+    [SerializeField] float _minMovementSpeed;
+    [SerializeField] float _maxMovementSpeed;
+    [SerializeField] float _acceleration;
+    Vector3 _movementVelocity = Vector3.zero;
 
     [Header("Jump & Gravity Settings")]
     [SerializeField] float _gravity;
@@ -36,10 +39,13 @@ public class PlayerMovement : MonoBehaviour
 
     private void Awake()
     {
-        _originalSpeed = MovementSpeed;
+        _movementSpeed = _minMovementSpeed;
+
+        _originalSpeed = _movementSpeed;
         _originalHeight = _controller.height;
         _originalScale = transform.localScale.y;
         _originalCenter = _controller.center;
+
 
         _moveInput.action.performed += GetMovementInput;
         _moveInput.action.canceled += GetMovementInput;
@@ -59,7 +65,13 @@ public class PlayerMovement : MonoBehaviour
 
     private void Walking()
     {
-        _controller.Move((MovementVelocity * MovementSpeed) * Time.deltaTime);
+        if (_movementSpeed <= _maxMovementSpeed)
+            _movementSpeed += _acceleration * Time.deltaTime;
+
+        _controller.Move((_movementVelocity * _movementSpeed) * Time.deltaTime);
+
+        if (_movementVelocity == Vector3.zero)
+            _movementSpeed = _minMovementSpeed;
     }
 
     private void Jumping()
@@ -83,7 +95,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (_isCrouched)
         {
-            MovementSpeed = 5.0f;
+            _movementSpeed = 5.0f;
             _controller.height = 1.0f;
             _controller.center = new Vector3(_controller.center.x, -0.5f, _controller.center.z);
             transform.localScale = new Vector3(transform.localScale.x, 0.8f, transform.localScale.z);
@@ -91,17 +103,22 @@ public class PlayerMovement : MonoBehaviour
 
         else
         {
-            MovementSpeed = _originalSpeed;
+            _movementSpeed = _originalSpeed;
             _controller.height = _originalHeight;
             _controller.center = _originalCenter;
             transform.localScale = new Vector3(transform.localScale.x, _originalScale, transform.localScale.z);
         }
     }
 
+    public bool IsPlayerCrouching()
+    {
+        return _isCrouched;
+    }
+
     private void GetMovementInput(InputAction.CallbackContext context)
     {
-        MovementVelocity.x = _moveInput.action.ReadValue<Vector2>().x;
-        MovementVelocity.z = _moveInput.action.ReadValue<Vector2>().y;
+        _movementVelocity.x = _moveInput.action.ReadValue<Vector2>().x;
+        _movementVelocity.z = _moveInput.action.ReadValue<Vector2>().y;
     }
 
     private void GetJumpInput(InputAction.CallbackContext context)
