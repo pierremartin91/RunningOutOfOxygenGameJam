@@ -8,6 +8,7 @@ public class AudioManager : MonoBehaviour
     public AudioClip MainMenuMusic;
     public AudioClip GameMusic;
     public AudioClip SiphonOxygenSFX;
+    public AudioClip ButtonPressSFX;
 
 
 
