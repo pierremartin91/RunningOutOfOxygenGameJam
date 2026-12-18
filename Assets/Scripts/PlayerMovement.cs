@@ -117,6 +117,9 @@ public class PlayerMovement : MonoBehaviour
     private void RotatePlayer()
     {
         Vector3 targetDirection = _movementVelocity;
+        if (targetDirection == Vector3.zero)
+            return;
+
         Quaternion targetRotation = Quaternion.LookRotation(targetDirection);
 
         transform.rotation = targetRotation;
