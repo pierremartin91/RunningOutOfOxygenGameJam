@@ -32,6 +32,7 @@ Transform:
   m_Children:
   - {fileID: 4665829341520649834}
   - {fileID: 5670694537749873053}
+  - {fileID: 5220333108384617482}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1847924565363077186
@@ -49,6 +50,7 @@ MonoBehaviour:
   States:
   - {fileID: 1945574830808734306}
   - {fileID: 6503448734216660118}
+  - {fileID: 1905289172065831525}
   CurrentState: {fileID: 0}
 --- !u!1 &6922417322484941318
 GameObject:
@@ -95,6 +97,60 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayingState
   _pauseInput: {fileID: 8685591945645865583, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _interactAction: {fileID: 0}
+  _player: {fileID: 0}
+  _interactionRange: 5
+  _noticedScorePenalty: 10
+  _crewmateDiedScorePenalty: 50
+  _itemSecuredScoreIncrease: 25
+--- !u!1 &7676620552512063396
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5220333108384617482}
+  - component: {fileID: 1905289172065831525}
+  m_Layer: 0
+  m_Name: PopupState
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5220333108384617482
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7676620552512063396}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.70121, y: 0, z: -0.89862967}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5555238318060799917}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1905289172065831525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7676620552512063396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b651ca1e23037ec4e8f4d5454de3dd1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PopupState
+  _panelOne: {fileID: 0}
+  _panelTwo: {fileID: 0}
+  _panelThree: {fileID: 0}
+  _panelFour: {fileID: 0}
 --- !u!1 &8567476471889211755
 GameObject:
   m_ObjectHideFlags: 0

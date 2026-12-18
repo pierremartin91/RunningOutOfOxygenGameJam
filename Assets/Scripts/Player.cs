@@ -23,6 +23,8 @@ public class Player : MonoBehaviour
 
     public void UpdatePlayer()
     {
+        _currentOxygenAmount -= _oxygenDepletionRate * Time.deltaTime;
+
         if (_siphoningCurrently && _currentSiphonedCrewmate != null)
         {
             if (Vector3.Distance(transform.position, _currentSiphonedCrewmate.transform.position) > _siphonOxygenDistance)
@@ -79,6 +81,21 @@ public class Player : MonoBehaviour
         _currentOxygenAmount += oxygenAmount;
         if (_currentOxygenAmount > _maxOxygenAmount)
             _currentOxygenAmount = _maxOxygenAmount;
+    }
+
+    public float OxygenPercentageLeft()
+    {
+        return _currentOxygenAmount / _maxOxygenAmount;
+    }
+
+    public float CurrentOxygenAmount()
+    {
+        return _currentOxygenAmount;
+    }
+
+    public float MaxOxygenAmount()
+    {
+        return _maxOxygenAmount;
     }
 
     public bool OutOfOxygen()
