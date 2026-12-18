@@ -4,6 +4,7 @@ using UnityEditor.Experimental.GraphView;
 
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
 public class EnemyController : MonoBehaviour, IInteractable
 {
@@ -21,6 +22,7 @@ public class EnemyController : MonoBehaviour, IInteractable
     private bool _suspiscious;
 
     [SerializeField] private float _oxygenLevel;
+    [SerializeField] private float _maxOxygenLevel;
     [SerializeField] private float _depletionSpeed;
     [SerializeField] private float _noticeTime;
     [SerializeField] private float _timeToNotice;
@@ -28,6 +30,8 @@ public class EnemyController : MonoBehaviour, IInteractable
     [SerializeField] private float _timeToWaitAtPatrolPoint;
 
     [SerializeField] private VisionCone _visionCone;
+
+    [SerializeField] private Image _healthBar;
 
     private Player _player = null;
 
@@ -42,6 +46,8 @@ public class EnemyController : MonoBehaviour, IInteractable
 
     public void UpdateEnemyController()
     {
+
+        _healthBar.fillAmount = OxygenPercentageLeft();
 
         switch (_currentState)
         {
@@ -96,8 +102,21 @@ public class EnemyController : MonoBehaviour, IInteractable
     {
         GoToNextPatrolPoint();
         _noticeSign.gameObject.SetActive(false);
+    }
 
- 
+    public float OxygenPercentageLeft()
+    {
+        return _oxygenLevel / _maxOxygenLevel;
+    }
+
+    public float CurrentOxygenAmount()
+    {
+        return _oxygenLevel;
+    }
+
+    public float MaxOxygenAmount()
+    {
+        return _maxOxygenLevel;
     }
 
     public bool CanSeePlayer()
