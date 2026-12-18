@@ -99,7 +99,9 @@ public class PlayingState : State
                         }
                         interactable.OnInteract(_player);
                         _playerScore += _itemSecuredScoreIncrease;
-                    } 
+                    }
+                    if (hit.collider.gameObject.GetComponent<RepairBench>() != null)
+                        interactable.OnInteract(_player);
                 }
                 else
                     Debug.Log("Out of range");
@@ -152,6 +154,5 @@ public class PlayingState : State
             Debug.Log("Pausing game");
             GameManager.Instance.SwitchState<PauseState>();
         }
-
     }
 }
