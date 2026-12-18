@@ -1,5 +1,5 @@
 using System.Collections;
-
+using UnityEditor.Animations;
 using UnityEditor.Experimental.GraphView;
 
 using UnityEngine;
@@ -38,11 +38,12 @@ public class EnemyController : MonoBehaviour, IInteractable
         NoticePlayer,
     }
 
-    EnemyState CurrentState = EnemyState.Patrol;
+    EnemyState _currentState = EnemyState.Patrol;
 
     public void UpdateEnemyController()
     {
-        switch (CurrentState)
+
+        switch (_currentState)
         {
             case EnemyState.Patrol:
                 Patrol();
@@ -95,6 +96,8 @@ public class EnemyController : MonoBehaviour, IInteractable
     {
         GoToNextPatrolPoint();
         _noticeSign.gameObject.SetActive(false);
+
+ 
     }
 
     public bool CanSeePlayer()
@@ -160,38 +163,44 @@ public class EnemyController : MonoBehaviour, IInteractable
     public void NoticePlayerState(Player player)
     {
         _player = player;
-        EnemyController.EnemyState CurrentGameState = EnemyState.NoticePlayer;
+        _currentState = EnemyState.NoticePlayer;
     }
 
     private void Notice()
     {
 
-        if(_suspiscious == true)
-        {
-            Suspicious();
-        }
+        //if(_suspiscious == true)
+        //{
+        //    Suspicious();
+        //}
 
         _noticeTime += Time.deltaTime;
         transform.LookAt(_player.transform);
         //VOICE LINE GOES HERE
 
+        _noticeSign.gameObject.SetActive(true);
+
+
+
         if (_noticeTime >= _timeToNotice)
         {
-            _suspiscious = true;
-            EnemyController.EnemyState CurrentGameState = EnemyState.Patrol;
+            //_suspiscious = true;
+            _currentState = EnemyState.Patrol;
+            _noticeTime = 0;
+            _noticeSign.gameObject.SetActive(false);
         } 
         
 
     }
 
-    private void Suspicious()
-    {
-        _noticeSign.gameObject.SetActive(true);
+    //private void Suspicious()
+    //{
+        
 
-        //make the exclaimation point visible 
-        //sus for a couple seconds then set sus to false and back on patrol 
-        //if you are noticed while the crew member is sus -----
-    }
+    //    //make the exclaimation point visible 
+    //    //sus for a couple seconds then set sus to false and back on patrol 
+    //    //if you are noticed while the crew member is sus -----
+    //}
 }
 //ideally have enemy patrol between two variable points on the navmesh, w8ing there for a while
 //having a siphon oxygen method

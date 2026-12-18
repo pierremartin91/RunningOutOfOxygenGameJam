@@ -81,6 +81,21 @@ public class Player : MonoBehaviour
             _currentOxygenAmount = _maxOxygenAmount;
     }
 
+    public float OxygenPercentageLeft()
+    {
+        return _currentOxygenAmount / _maxOxygenAmount;
+    }
+
+    public float CurrentOxygenAmount()
+    {
+        return _currentOxygenAmount;
+    }
+
+    public float MaxOxygenAmount()
+    {
+        return _maxOxygenAmount;
+    }
+
     public bool OutOfOxygen()
     {
         return _currentOxygenAmount <= 0.0f;

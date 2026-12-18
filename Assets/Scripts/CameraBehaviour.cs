@@ -12,6 +12,10 @@ public class CameraBehaviour : MonoBehaviour
 
     private void Update()
     {
-        transform.position = new Vector3(_playerTransform.position.x, _playerTransform.position.y + _height, _playerTransform.position.z - _distanceFromPlayer);
+        transform.position = new Vector3(
+            _playerTransform.position.x, 
+            _playerTransform.position.y + 
+            _height, _playerTransform.position.z - 
+            _distanceFromPlayer);
     }
 }
