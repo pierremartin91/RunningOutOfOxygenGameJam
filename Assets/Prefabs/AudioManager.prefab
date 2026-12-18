@@ -44,8 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b809f7acf8c3bc4ab4994ca0b0b6582, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
-  PlayerSource: {fileID: 0}
-  MusicSource: {fileID: 0}
-  MainMenuMusic: {fileID: 0}
-  GameMusic: {fileID: 0}
+  PlayerSource: {fileID: 730993041012577038, guid: 077d39fded88b8e4baecceb5d716823d, type: 3}
+  MusicSource: {fileID: 5953306100382786667, guid: be4986577c525794c994971b7aac1231, type: 3}
+  MainMenuMusic: {fileID: 8300000, guid: c5248c2fbc7f32a4c9a175460af0afd2, type: 3}
+  GameMusic: {fileID: 8300000, guid: 3f33b9bf0f156ec4b8d33ec485fb27dd, type: 3}
   SiphonOxygenSFX: {fileID: 8300000, guid: 43983db729e15db47848d4c90366a29a, type: 3}
