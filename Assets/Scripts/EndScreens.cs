@@ -13,7 +13,7 @@ public class EndScreens : MonoBehaviour
     public void StartGame()
     {
         AudioManager.Instance.PlayerOneShot(AudioManager.Instance.ButtonPressSFX);
-        SceneManager.LoadSceneAsync("GameScene");
+        SceneManager.LoadSceneAsync("FrantzLevel(Prototype)");
         Debug.Log("START GAME");
     }
     public void PlayGame()

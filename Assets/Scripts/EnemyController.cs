@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEditor.Animations;
 using UnityEditor.Experimental.GraphView;
 
@@ -30,10 +31,13 @@ public class EnemyController : MonoBehaviour, IInteractable
     [SerializeField] private float _timeToWaitAtPatrolPoint;
 
     [SerializeField] private VisionCone _visionCone;
+    [SerializeField] private GameObject _URPvisionCone;
 
     [SerializeField] private Image _healthBar;
 
     private Player _player = null;
+
+    private bool _deathSound = false;
 
 
     enum EnemyState
@@ -46,19 +50,36 @@ public class EnemyController : MonoBehaviour, IInteractable
 
     public void UpdateEnemyController()
     {
+        if (_oxygenLevel > 0.0f)
+        {
+
+            switch (_currentState)
+            {
+                case EnemyState.Patrol:
+                    Patrol();
+                    break;
+
+                case EnemyState.NoticePlayer:
+                    Notice();
+                    break;
+            }
+        }
+        else
+        {
+            transform.Rotate(Vector3.right, 90);
+            _URPvisionCone.SetActive(false);
+
+            if (!_deathSound)
+            {
+                AudioManager.Instance.PlayerLoopStop();
+                AudioManager.Instance.PlayerRandomOneShot();
+                _deathSound = true;
+            }
+                
+        }
 
         _healthBar.fillAmount = OxygenPercentageLeft();
 
-        switch (_currentState)
-        {
-            case EnemyState.Patrol:
-                Patrol();
-                break;
-
-            case EnemyState.NoticePlayer:
-                Notice();
-                break;
-        }
     }
 
     private void OnEnable()

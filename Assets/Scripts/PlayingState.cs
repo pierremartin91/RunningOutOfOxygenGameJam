@@ -99,6 +99,8 @@ public class PlayingState : State
                         }
                         interactable.OnInteract(_player);
                         _playerScore += _itemSecuredScoreIncrease;
+
+                        AudioManager.Instance.PlayerOneShot(AudioManager.Instance.ButtonPressSFX);
                     }
                     if (hit.collider.gameObject.GetComponent<RepairBench>() != null)
                         interactable.OnInteract(_player);

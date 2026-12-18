@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -9,6 +11,7 @@ public class AudioManager : MonoBehaviour
     public AudioClip GameMusic;
     public AudioClip SiphonOxygenSFX;
     public AudioClip ButtonPressSFX;
+    public List<AudioClip> DeathDialogues = new List<AudioClip>();
 
 
 
@@ -22,6 +25,11 @@ public class AudioManager : MonoBehaviour
     public void PlayerOneShot(AudioClip audio)
     {
         PlayerSource.PlayOneShot(audio);
+    }
+
+    public void PlayerRandomOneShot()
+    {
+        PlayerSource.PlayOneShot(DeathDialogues[Random.Range(0, DeathDialogues.Count)]);
     }
 
     public void PlayerLoopStart(AudioClip audio)

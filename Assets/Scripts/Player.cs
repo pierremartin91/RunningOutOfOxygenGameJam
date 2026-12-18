@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class Player : MonoBehaviour
 {
@@ -24,6 +25,9 @@ public class Player : MonoBehaviour
     public void UpdatePlayer()
     {
         _currentOxygenAmount -= _oxygenDepletionRate * Time.deltaTime;
+
+        if (_currentOxygenAmount <= 0)
+            SceneManager.LoadScene("Scenes/LossScreen");
 
         if (_siphoningCurrently && _currentSiphonedCrewmate != null)
         {
